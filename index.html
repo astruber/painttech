@@ -4,543 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STRUBER PaintTech – Painting Technology &amp; Automation</title>
-  <meta name="description" content="STRUBER PaintTech – Lackieranlagen und Automation.">
+  <meta name="description" content="STRUBER PaintTech – Lackierroboter, Lackiertechnik, Nitrotherm und Lackieranlagen aus Michaelbeuern.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --anthrazit: #425563;
-      --anthrazit-dunkel: #333F48;
-      --blau: #0085CA;
-      --blau-hell: #009CDE;
-      --blau-tief: #006BA6;
-      --nachtblau: #051C2C;
-      --nachtblau-hell: #12293A;
-      --schiefer: #768692;
-      --silbergrau: #98A4AE;
-      --hellgrau: #E4E8EC;
-      --nebelgrau: #F3F5F7;
-      --nav-h: 80px;
-      --max: 1240px;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Barlow', Arial, sans-serif;
-      color: var(--anthrazit-dunkel);
-      background: #fff;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* ---------- Navigation ---------- */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      height: var(--nav-h);
-      color: #fff;
-      background: transparent;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      transition: background .35s ease, color .35s ease, height .35s ease,
-                  border-color .35s ease, box-shadow .35s ease;
-    }
-
-    .nav .wrap {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav.scrolled {
-      --nav-h: 68px;
-      background: #fff;
-      color: var(--anthrazit-dunkel);
-      border-bottom-color: var(--hellgrau);
-      box-shadow: 0 4px 24px rgba(5, 28, 44, 0.06);
-    }
-
-    /* Logo: negativ im Bild, positiv auf weißem Balken (Überblendung) */
-    .logo {
-      position: relative;
-      display: block;
-      height: 46px;
-      aspect-ratio: 361.1 / 89.1;
-      transition: height .35s ease;
-    }
-
-    .logo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transition: opacity .35s ease;
-    }
-
-    .logo .logo-pos { opacity: 0; }
-
-    .nav.scrolled .logo { height: 38px; }
-    .nav.scrolled .logo .logo-neg,
-    .nav.open .logo .logo-neg { opacity: 0; }
-    .nav.scrolled .logo .logo-pos,
-    .nav.open .logo .logo-pos { opacity: 1; }
-
-    .nav ul {
-      list-style: none;
-      display: flex;
-      gap: 36px;
-    }
-
-    .nav ul a {
-      font-weight: 500;
-      font-size: 0.98rem;
-      position: relative;
-      padding: 6px 0;
-      transition: color .2s ease;
-    }
-
-    .nav ul a::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -2px;
-      height: 2px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform .25s ease;
-    }
-
-    .nav ul a:hover::after { transform: scaleX(1); }
-
-    .nav ul a.active { color: var(--blau-hell); }
-    .nav.scrolled ul a.active { color: var(--blau); }
-
-    .burger {
-      display: none;
-      background: none;
-      border: 0;
-      color: inherit;
-      width: 40px; height: 40px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .burger span,
-    .burger span::before,
-    .burger span::after {
-      position: absolute;
-      left: 8px; right: 8px;
-      height: 2px;
-      background: currentColor;
-      content: '';
-      transition: transform .25s ease, opacity .25s ease;
-    }
-    .burger span { top: 19px; }
-    .burger span::before { top: -7px; left: 0; right: 0; }
-    .burger span::after  { top:  7px; left: 0; right: 0; }
-
-    .nav.open .burger span { background: transparent; }
-    .nav.open .burger span::before { transform: translateY(7px) rotate(45deg); }
-    .nav.open .burger span::after  { transform: translateY(-7px) rotate(-45deg); }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      color: #fff;
-      background: var(--nachtblau);
-      overflow: hidden;
-    }
-
-    /* Hintergrund-Ebene: Diashow aus mehreren Bildern (Überblendung).
-       Später kann hier stattdessen ein <video class="hero-video"> liegen. */
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .hero-slide,
-    .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-slide {
-      background: var(--img) var(--pos, center) / cover no-repeat;
-      opacity: 0;
-      transform: scale(1.04);
-      transition: opacity 1.6s ease, transform 8s ease-out;
-    }
-
-    .hero-slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-slide { transition: none; transform: none; }
-    }
-
-    /* Dezentes Overlay: links kräftiger für den Text, rechts lässt es das Bild atmen */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(90deg,
-          rgba(5, 28, 44, 0.88) 0%,
-          rgba(5, 28, 44, 0.76) 45%,
-          rgba(5, 28, 44, 0.40) 78%,
-          rgba(5, 28, 44, 0.25) 100%),
-        linear-gradient(180deg,
-          rgba(5, 28, 44, 0.45) 0%,
-          rgba(5, 28, 44, 0) 25%);
-    }
-
-    .hero .wrap {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding-top: var(--nav-h);
-    }
-
-    .hero { --h1: clamp(2.6rem, 6vw, 4.6rem); }
-
-    .hero-text { max-width: 720px; }
-
-    .eyebrow {
-      font-weight: 600;
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--blau-hell);
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      position: relative;
-      font-weight: 600;
-      font-size: var(--h1);
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-      margin-bottom: 26px;
-    }
-
-    .hero h1 .l2 { position: relative; display: inline-block; }
-
-    /* ---------- Schrägstrich in der Headline ----------
-       Zwei Varianten, umschalten über die Klasse an <section class="hero ...">:
-       slash-before = gespiegelter Strich "/" vor der Headline, bündig mit dem übrigen Text
-       slash-after  = Original-Strich "\" aus dem Logo nach der Headline, folgt der Zeilenkante */
-    .hero h1::before,
-    .hero h1 .slash::after {
-      --h: 1.74em;              /* Höhe: Oberkante Zeile 1 bis Grundlinie Zeile 2 */
-      --t: 0.26em;              /* Strichstärke (waagrecht gemessen) */
-      --run: calc(var(--h) / 1.2167);   /* Winkel 50,6° wie im Logo: tan(50,6°) = 1,2167 */
-      position: absolute;
-      height: var(--h);
-      width: calc(var(--run) + var(--t));
-      background: var(--blau-hell);
-    }
-
-    /* Variante A: "/" vor der Headline */
-    .slash-before h1 { padding-left: calc(1.72em / 1.2167 + 0.26em + 0.28em); }
-    .slash-before h1::before {
-      content: '';
-      left: 0;
-      top: 0.17em;
-      clip-path: polygon(calc(100% - var(--t)) 0, 100% 0, var(--t) 100%, 0 100%);
-    }
-
-    /* Variante B: "\" nach der Headline.
-       .slash ist ein unsichtbarer Anker direkt nach dem Punkt, er sitzt
-       genau auf der Grundlinie – so endet der Strich unabhängig von der Schrift dort. */
-    .hero h1 .slash { display: none; }
-    .slash-after h1 .slash {
-      display: inline-block;
-      position: relative;
-      width: 0;
-      height: 0;
-      vertical-align: baseline;
-    }
-    .slash-after h1 .slash::after {
-      --gap: 1.1em;             /* Abstand Strich – Zeilenende (unten) */
-      content: '';
-      bottom: 0;
-      left: calc(var(--gap) - var(--run));
-      clip-path: polygon(0 0, var(--t) 0, 100% 100%, calc(100% - var(--t)) 100%);
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--blau-hell);
-    }
-
-    .hero .lead {
-      font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 520px;
-      margin-bottom: 40px;
-    }
-
-    .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    .btn {
-      display: inline-block;
-      font-weight: 600;
-      font-size: 1rem;
-      padding: 11px 20px;
-      border-radius: 4px;
-      border: 1.5px solid transparent;
-      transition: background .2s ease, border-color .2s ease, color .2s ease;
-    }
-
-    .btn-primary { background: var(--blau-tief); color: #fff; }
-    .btn-primary:hover { background: var(--blau); }
-
-    .btn-outline { border-color: rgba(255, 255, 255, 0.7); color: #fff; }
-    .btn-outline:hover { background: #fff; color: var(--anthrazit-dunkel); border-color: #fff; }
-
-    .scroll-hint {
-      position: absolute;
-      left: 50%; bottom: 32px;
-      transform: translateX(-50%);
-      width: 26px; height: 42px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      border-radius: 14px;
-    }
-    .scroll-hint::after {
-      content: '';
-      position: absolute;
-      left: 50%; top: 8px;
-      width: 3px; height: 8px;
-      margin-left: -1.5px;
-      border-radius: 2px;
-      background: #fff;
-      animation: scroll 1.8s ease-in-out infinite;
-    }
-    .hero-credit {
-      position: absolute;
-      right: 32px; bottom: 28px;
-      z-index: 2;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.55);
-      transition: color .2s ease;
-    }
-    .hero-credit strong { font-weight: 600; }
-    .hero-credit:hover { color: rgba(255, 255, 255, 0.9); }
-
-    .scroll-hint { z-index: 2; }
-
-    @keyframes scroll {
-      0%   { opacity: 0; transform: translateY(0); }
-      30%  { opacity: 1; }
-      100% { opacity: 0; transform: translateY(14px); }
-    }
-
-    /* ---------- Inhalt (Platzhalter) ---------- */
-    main {
-      background: #fff;
-      min-height: 70vh;
-    }
-
-    /* ---------- Footer ---------- */
-    footer {
-      background: var(--nachtblau);
-      color: var(--silbergrau);
-      font-size: 0.95rem;
-    }
-
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-      gap: 48px;
-      padding: 80px 0 40px;
-    }
-
-    /* Logo dezent, Claim zentriert darunter */
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-self: start;
-      text-align: center;
-    }
-
-    .footer-logo {
-      display: block;
-      height: 38px;
-      width: auto;
-      margin-bottom: 12px;
-    }
-
-    /* Social-Icons direkt über der Trennlinie */
-    .social {
-      display: flex;
-      gap: 10px;
-      padding-bottom: 20px;
-    }
-
-    .social a {
-      display: grid;
-      place-items: center;
-      width: 36px; height: 36px;
-      border: 1px solid var(--nachtblau-hell);
-      border-radius: 4px;
-      color: var(--silbergrau);
-      transition: color .2s ease, border-color .2s ease, background .2s ease;
-    }
-
-    .social a:hover {
-      color: #fff;
-      border-color: var(--blau-hell);
-      background: var(--nachtblau-hell);
-    }
-
-    .social svg { width: 16px; height: 16px; fill: currentColor; }
-
-    .footer-claim {
-      font-weight: 500;
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--silbergrau);
-      white-space: nowrap;
-    }
-
-    footer h4 {
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.8rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    footer ul { list-style: none; }
-    footer li { margin-bottom: 10px; }
-
-    footer ul a { color: var(--silbergrau); transition: color .2s ease; }
-    footer ul a:hover { color: #fff; }
-
-    footer address { font-style: normal; line-height: 1.6; margin-bottom: 14px; }
-    footer .contact-link { color: var(--silbergrau); transition: color .2s ease; }
-    footer .contact-link:hover { color: var(--blau-hell); }
-
-    .footer-bottom {
-      border-top: 1px solid var(--nachtblau-hell);
-      padding: 22px 0 28px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.85rem;
-      color: var(--schiefer);
-    }
-
-    .footer-bottom nav { display: flex; gap: 24px; }
-    .footer-bottom a:hover { color: var(--silbergrau); }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 960px) {
-      .footer-top { grid-template-columns: 1fr 1fr; }
-      .footer-brand { grid-column: 1 / -1; }
-    }
-
-    @media (max-width: 860px) {
-      .wrap { padding: 0 22px; }
-
-      .burger { display: block; }
-
-      .logo, .nav.scrolled .logo { height: 36px; }
-
-      .nav ul {
-        position: fixed;
-        top: var(--nav-h); left: 0; right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: #fff;
-        padding: 8px 22px 20px;
-        border-bottom: 1px solid var(--hellgrau);
-        box-shadow: 0 12px 24px rgba(5, 28, 44, 0.08);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-8px);
-        transition: opacity .25s ease, transform .25s ease, visibility .25s;
-      }
-
-      .nav ul a {
-        display: block;
-        padding: 14px 0;
-        color: var(--anthrazit-dunkel);
-        border-bottom: 1px solid var(--hellgrau);
-      }
-      .nav ul li:last-child a { border-bottom: 0; }
-      .nav ul a::after { display: none; }
-      .nav ul a.active { color: var(--blau); }
-
-      .nav.open {
-        background: #fff;
-        color: var(--anthrazit-dunkel);
-      }
-      .nav.open ul {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-      }
-
-      /* Hochformat: Bildausschnitt je Bild über --pos-m steuern */
-      .hero-slide { background-position: var(--pos-m, center); }
-      .hero-credit { right: 22px; bottom: 20px; }
-
-      .hero::before {
-        background: linear-gradient(180deg,
-          rgba(5, 28, 44, 0.65) 0%,
-          rgba(5, 28, 44, 0.60) 60%,
-          rgba(5, 28, 44, 0.45) 100%);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .footer-top { grid-template-columns: 1fr; gap: 36px; padding: 56px 0 36px; }
-      .hero { --h1: 2.15rem; }
-      .slash-after h1 .slash { display: none; }   /* zu schmal für Variante B */
-      .hero h1 .l2 { display: inline; }
-      .footer-bottom { flex-direction: column; }
-      .scroll-hint { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- Navigation: transparent im Bild, beim Scrollen weißer, fixierter Balken -->
   <header class="nav" id="nav">
     <div class="wrap">
-      <a href="#" class="logo" aria-label="STRUBER PaintTech – Startseite">
+      <a href="index.html" class="logo" aria-label="STRUBER PaintTech – Startseite">
         <img src="img/logo_spt_negativ.svg" alt="STRUBER PaintTech" class="logo-neg">
         <img src="img/logo_spt_positiv.svg" alt="" class="logo-pos" aria-hidden="true">
       </a>
@@ -550,11 +25,11 @@
       </button>
 
       <ul id="menu">
-        <li><a href="#">Lackieranlagen</a></li>
-        <li><a href="#">Automation</a></li>
-        <li><a href="#">Service</a></li>
-        <li><a href="#">Referenzen</a></li>
-        <li><a href="#">Kontakt</a></li>
+        <li><a href="roboter.html">Roboter</a></li>
+        <li><a href="lackiertechnik.html">Lackiertechnik</a></li>
+        <li><a href="nitrotherm.html">Nitrotherm</a></li>
+        <li><a href="lackieranlagen.html">Lackieranlagen</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </div>
   </header>
@@ -566,11 +41,11 @@
          <video class="hero-video" src="video/hero.mp4" poster="img/paintgo_roboter_03.webp"
                 autoplay muted loop playsinline></video> -->
     <div class="hero-media" aria-hidden="true">
-      <div class="hero-slide active" style="--img: url('img/paintgo_roboter_03.webp'); --pos-m: 78% center;"></div>
-      <div class="hero-slide" style="--img: url('img/paintgo_roboter_04.webp'); --pos-m: 65% center;"></div>
-      <div class="hero-slide" style="--img: url('img/paintgo_roboter_01.webp'); --pos-m: 55% center;"></div>
-      <div class="hero-slide" style="--img: url('img/paintgo_roboter_05.webp'); --pos-m: 48% center;"></div>
-      <div class="hero-slide" style="--img: url('img/paintgo_roboter_02.webp'); --pos-m: 62% center;"></div>
+      <div class="hero-slide active" style="background-image: url('img/paintgo_roboter_03.webp'); --pos-m: 78% center;"></div>
+      <div class="hero-slide" style="background-image: url('img/paintgo_roboter_04.webp'); --pos-m: 65% center;"></div>
+      <div class="hero-slide" style="background-image: url('img/paintgo_roboter_01.webp'); --pos-m: 55% center;"></div>
+      <div class="hero-slide" style="background-image: url('img/paintgo_roboter_05.webp'); --pos-m: 48% center;"></div>
+      <div class="hero-slide" style="background-image: url('img/paintgo_roboter_02.webp'); --pos-m: 62% center;"></div>
     </div>
 
     <div class="wrap">
@@ -578,46 +53,90 @@
         <p class="eyebrow">Painting Technology &amp; Automation</p>
         <h1><span class="l1">Lackiertechnik,</span><br><span class="l2">die <em>präzise</em> arbeitet.<span class="slash" aria-hidden="true"></span></span></h1>
         <p class="lead">
-          Lackieranlagen und Automation aus einer Hand – von der Planung
-          über die Inbetriebnahme bis zum Service.
+          Lackierroboter, Lackiertechnik, Nitrotherm und Lackieranlagen –
+          Beratung und Begleitung von der Demo bis zum laufenden Betrieb.
         </p>
         <div class="buttons">
-          <a href="#" class="btn btn-primary">Projekt anfragen</a>
-          <a href="#" class="btn btn-outline">Referenzen</a>
+          <a href="kontakt.html" class="btn btn-primary">Projekt anfragen</a>
+          <a href="#leistungen" class="btn btn-outline">Leistungen</a>
         </div>
       </div>
     </div>
-    <span class="scroll-hint" aria-hidden="true"></span>
+    <a href="#leistungen" class="scroll-hint" aria-label="Zu den Leistungen"></a>
     <a href="https://blutech.ch" target="_blank" rel="noopener" class="hero-credit">powered by <strong>BLUTECH</strong></a>
   </section>
 
-  <!-- Inhalt: wird später befüllt -->
-  <main></main>
+  <main>
+    <!-- Leistungen: vier Bereiche als Teaser, Details auf den Unterseiten -->
+    <section class="section" id="leistungen">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Leistungen</p>
+          <h2>Mehr Technik. Weniger Komplexität.</h2>
+          <p>Vier Bereiche, ein Ansprechpartner: Wir beraten, zeigen, schulen und begleiten – vom Lackierroboter bis zur neuen Kabine.</p>
+        </div>
+        <div class="cards">
+          <a href="roboter.html" class="card">
+            <span class="card-num">01</span>
+            <h3>Roboter</h3>
+            <span class="card-sub">PaintGo</span>
+            <p>Beratung, Demonstration und Integration intelligenter Lackierroboter – direkt in der Praxis Ihres Betriebs.</p>
+            <span class="card-link">Mehr erfahren</span>
+          </a>
+          <a href="lackiertechnik.html" class="card">
+            <span class="card-num">02</span>
+            <h3>Lackiertechnik</h3>
+            <span class="card-sub">Anwendung &amp; Spritztechnik</span>
+            <p>Anwendungstechnik, Spritztechnik und passende Prozesslösungen für professionelle Lackierer.</p>
+            <span class="card-link">Mehr erfahren</span>
+          </a>
+          <a href="nitrotherm.html" class="card">
+            <span class="card-num">03</span>
+            <h3>Nitrotherm</h3>
+            <span class="card-sub">Stickstoff-Prozesstechnik</span>
+            <p>Stickstoffbasierte Lackierprozess-Technologie: Einsatzprüfung, Beratung und Begleitung bei der Einführung.</p>
+            <span class="card-link">Mehr erfahren</span>
+          </a>
+          <a href="lackieranlagen.html" class="card">
+            <span class="card-num">04</span>
+            <h3>Lackieranlagen</h3>
+            <span class="card-sub">Kabinen &amp; Modernisierung</span>
+            <p>Beratung zu Lackierkabinen, neuen Anlagen und Modernisierungen – bis zur Projektumsetzung mit Partnern.</p>
+            <span class="card-link">Mehr erfahren</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviceversprechen + Kontakt -->
+    <section class="band">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Persönliche Begleitung</p>
+          <h2>Von der Demo bis zum laufenden Betrieb.</h2>
+          <p>Ein Ansprechpartner von der ersten Idee bis zur Umsetzung – persönlich, technisch fundiert und direkt in Ihrem Betrieb.</p>
+        </div>
+        <a href="kontakt.html" class="btn btn-primary">Kontakt aufnehmen</a>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="img/logo_spt_negativ.svg" alt="STRUBER PaintTech" class="footer-logo">
+          <a href="index.html"><img src="img/logo_spt_negativ.svg" alt="STRUBER PaintTech" class="footer-logo"></a>
           <p class="footer-claim">Painting Technology &amp; Automation</p>
         </div>
 
         <div>
           <h4>Leistungen</h4>
           <ul>
-            <li><a href="#">Lackieranlagen</a></li>
-            <li><a href="#">Automation</a></li>
-            <li><a href="#">Service</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Unternehmen</h4>
-          <ul>
-            <li><a href="#">Über uns</a></li>
-            <li><a href="#">Referenzen</a></li>
-            <li><a href="#">Karriere</a></li>
+            <li><a href="roboter.html">Roboter</a></li>
+            <li><a href="lackiertechnik.html">Lackiertechnik</a></li>
+            <li><a href="nitrotherm.html">Nitrotherm</a></li>
+            <li><a href="lackieranlagen.html">Lackieranlagen</a></li>
           </ul>
         </div>
 
@@ -626,9 +145,10 @@
           <address>
             STRUBER PaintTech<br>
             Michaelbeuern 93<br>
-            5152 Michaelbeuern
+            5152 Michaelbeuern | Austria
           </address>
-          <a href="tel:+4368110659204" class="contact-link">+43-681-10 65 92 04</a>
+          <a href="tel:+4368110659204" class="contact-link">+43 681 106 59 204</a>
+          <a href="mailto:office@painttech.at" class="contact-link">office@painttech.at</a>
         </div>
       </div>
 
@@ -636,7 +156,7 @@
         <a href="https://www.instagram.com/struber_painttech/" target="_blank" rel="noopener" aria-label="STRUBER PaintTech auf Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.1.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.1-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.1-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0Zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
         </a>
-        <!-- LinkedIn: URL der Unternehmensseite noch eintragen -->
+        <!-- LinkedIn: URL der Unternehmensseite noch prüfen -->
         <a href="https://www.linkedin.com/company/struber-painttech/" target="_blank" rel="noopener" aria-label="STRUBER PaintTech auf LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1ZM7.1 20.5H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
         </a>
@@ -645,48 +165,14 @@
       <div class="footer-bottom">
         <span>© 2026 STRUBER PaintTech</span>
         <nav>
-          <a href="#">Impressum</a>
-          <a href="#">Datenschutz</a>
+          <a href="kontakt.html">Kontakt</a>
+          <a href="kontakt.html#impressum">Impressum &amp; Datenschutz</a>
           <a href="https://blutech.ch" target="_blank" rel="noopener">powered by BLUTECH</a>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script>
-    const nav = document.getElementById('nav');
-    const burger = document.getElementById('burger');
-
-    function onScroll() {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Diashow im Header
-    const slides = document.querySelectorAll('.hero-slide');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (slides.length > 1 && !reduce) {
-      let current = 0;
-      setInterval(() => {
-        slides[current].classList.remove('active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('active');
-      }, 7000);
-    }
-
-    burger.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      burger.setAttribute('aria-expanded', open);
-      burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    });
-
-    document.querySelectorAll('#menu a').forEach(a =>
-      a.addEventListener('click', () => {
-        nav.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      })
-    );
-  </script>
+  <script src="js/main.js"></script>
 </body>
 </html>
