@@ -29,6 +29,7 @@
         <li><a href="lackiertechnik.html">Lackiertechnik</a></li>
         <li><a href="nitrotherm.html">Nitrotherm</a></li>
         <li><a href="lackieranlagen.html">Lackieranlagen</a></li>
+        <li><a href="index.html#news">News</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </div>
@@ -108,6 +109,23 @@
       </div>
     </section>
 
+    <!-- News-Karussell: Karten kommen aus js/news.js -->
+    <section class="news" id="news">
+      <div class="wrap">
+        <div class="news-head">
+          <div class="section-head">
+            <p class="eyebrow">News</p>
+            <h2>Aktuelles.</h2>
+          </div>
+          <div class="news-arrows" hidden>
+            <button type="button" class="news-prev" aria-label="Vorherige News">←</button>
+            <button type="button" class="news-next" aria-label="Weitere News">→</button>
+          </div>
+        </div>
+        <div class="news-grid" id="news-list"></div>
+      </div>
+    </section>
+
     <!-- Serviceversprechen + Kontakt -->
     <section class="band">
       <div class="wrap">
@@ -173,6 +191,7 @@
     </div>
   </footer>
 
+  <script src="js/news.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
