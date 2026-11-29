@@ -1149,3 +1149,223 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 .band h2 { max-width: 960px; }
 .band .wrap > div { flex: 1 1 640px; }
+
+/* =========================================================
+   News (Startseite, dunkel, vor dem Kontakt-Band) + Artikelseiten
+   ========================================================= */
+.news {
+  background: var(--nachtblau);
+  color: #fff;
+  padding: 104px 0 0;
+}
+.news[hidden] { display: none; }
+.news h2 { color: #fff; margin-bottom: 0; }
+.news .section-head { margin-bottom: 48px; }
+
+.news-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.news-head .section-head { margin-bottom: 0; }
+
+.news-arrows { display: flex; gap: 10px; }
+.news-arrows[hidden] { display: none; }
+.news-arrows button {
+  width: 46px; height: 46px;
+  font: inherit; font-size: 1.25rem; line-height: 1;
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.news-arrows button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.news-arrows button:disabled { opacity: 0.3; cursor: default; }
+
+/* Karussell: alle News nebeneinander, 4 sichtbar, Rest per Pfeil/Wischen */
+.news-grid {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 80px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.news-grid::-webkit-scrollbar { display: none; }
+.news-grid .news-card {
+  flex: 0 0 calc((100% - 96px) / 4);
+  scroll-snap-align: start;
+}
+
+.news-card { display: flex; flex-direction: column; }
+
+.news-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--nachtblau-hell);
+  border-radius: 3px;
+}
+.news-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s ease;
+}
+.news-card:hover .news-img img { transform: scale(1.04); }
+.news-img::after {            /* feine blaue Linie unten, erscheint beim Hover */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--blau-hell);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s ease;
+}
+.news-card:hover .news-img::after { transform: scaleX(1); }
+
+.news-body { display: flex; flex-direction: column; flex: 1; padding-top: 20px; }
+
+.news-meta {
+  font-weight: 500;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--silbergrau);
+  margin-bottom: 12px;
+}
+.news-card h3 {
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.news-card p {
+  flex: 1;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 20px;
+}
+.news-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #fff;
+}
+.news-more svg { width: 16px; height: 16px; fill: currentColor; }
+.news-more.arrow::after { content: '→'; transition: transform .25s ease; }
+.news-card:hover .news-more.arrow::after { transform: translateX(4px); }
+
+.news + .band { padding-top: 80px; }
+
+@media (max-width: 1080px) { .news-grid .news-card { flex-basis: calc((100% - 32px) / 2); } }
+@media (max-width: 640px)  { .news-grid .news-card { flex-basis: 84%; } .news { padding-top: 80px; } .news-arrows { display: none; } }
+
+/* ---------- Artikelseite ---------- */
+.article { padding: 80px 0 112px; }
+.article-inner { max-width: 760px; }
+
+.article-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 16px 56px;
+  padding: 28px 0;
+  margin-bottom: 48px;
+  border-top: 1px solid var(--hellgrau);
+  border-bottom: 1px solid var(--hellgrau);
+}
+.article-facts dt {
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--schiefer);
+  margin-bottom: 4px;
+}
+.article-facts dd {
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--anthrazit-dunkel);
+}
+
+.article p {
+  font-size: 1.12rem;
+  color: var(--anthrazit);
+  margin-bottom: 20px;
+}
+.article p.article-lead {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--anthrazit-dunkel);
+}
+.article h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin: 44px 0 14px; }
+.article a:not(.btn) { color: var(--blau-tief); border-bottom: 1px solid currentColor; }
+.article a:not(.btn):hover { color: var(--blau); }
+
+.article-back {
+  display: inline-block;
+  margin-top: 28px;
+  font-weight: 600;
+  color: var(--anthrazit-dunkel);
+}
+.article-back::before { content: '←  '; }
+
+@media (max-width: 700px) {
+  .article-facts { grid-template-columns: 1fr; gap: 18px; }
+}
+
+.article-figure { margin: 0 0 40px; }
+.article-figure img { display: block; width: 100%; height: auto; border-radius: 3px; }
+
+.news-card.is-current .news-more { color: var(--blau-hell); }
+.news-card.is-current .news-img::after { transform: scaleX(1); }
+
+/* "NEWS"-Eyebrow im dunklen Bereich: Blau hell (überschreibt die allgemeine .section-head p-Regel) */
+.news .section-head .eyebrow {
+  color: var(--blau-hell);
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 6px;
+}
+
+/* ---------- Zeilenumbruch: keine einzelnen Wörter in der letzten Zeile ---------- */
+h1, h2, h3, .lead, .section-head p, .band p, .card p, .news-card p, .text-lg {
+  text-wrap: balance;   /* Zeilen gleichmäßig lang (Überschriften, kurze Einleitungen) */
+}
+p, li, dd, address {
+  text-wrap: pretty;    /* verhindert Einzelwörter ("Witwen") in der letzten Zeile von Fließtext */
+}
+.article p, .split p { text-wrap: pretty; }
+
+/* sechs Menüpunkte: auf mittleren Breiten etwas enger setzen */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .nav ul { gap: 22px; }
+  .nav ul a { font-size: 0.92rem; }
+}
+
+/* Raster: auf der Startseite im News-Bereich statt im Kontakt-Band darunter */
+.news { position: relative; overflow: hidden; }
+.news::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 75% 30%, #000 0%, transparent 75%);
+          mask-image: radial-gradient(ellipse at 75% 30%, #000 0%, transparent 75%);
+  pointer-events: none;
+}
+.news .wrap { position: relative; }
+.news + .band::before { display: none; }
