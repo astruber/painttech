@@ -15,7 +15,10 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (slides.length > 1 && !reduce) {
   let current = 0;
   setInterval(() => {
-    slides[current].classList.remove('active');
+    const old = slides[current];
+    old.classList.remove('active');
+    old.classList.add('prev');            // Zoom läuft beim Ausblenden weiter
+    setTimeout(() => old.classList.remove('prev'), 1800);
     current = (current + 1) % slides.length;
     slides[current].classList.add('active');
   }, 7000);
