@@ -1369,3 +1369,54 @@ p, li, dd, address {
 }
 .news .wrap { position: relative; }
 .news + .band::before { display: none; }
+
+/* ---------- Artikel: Porträt + Zitat ---------- */
+.article-person {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 40px;
+  align-items: start;
+  margin: 8px 0 8px;
+}
+.article-person img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; }
+.article-person p:last-child { margin-bottom: 0; }
+
+.article-quote {
+  margin: 36px 0;
+  padding: 4px 0 4px 28px;
+  border-left: 3px solid var(--blau);
+}
+.article-quote p {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--anthrazit-dunkel);
+  margin-bottom: 14px;
+}
+.article-quote cite {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--schiefer);
+}
+@media (max-width: 640px) {
+  .article-person { grid-template-columns: 1fr; }
+  .article-person img { max-width: 240px; }
+}
+
+.article .person-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--anthrazit-dunkel);
+  border-bottom: 0;
+}
+.article .person-link svg { width: 18px; height: 18px; fill: currentColor; }
+.article .person-link:hover { color: var(--blau); }
+
+.article-quote p { font-style: italic; font-weight: 400; }
