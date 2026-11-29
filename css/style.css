@@ -1135,3 +1135,9 @@ h2 {
 
 .section.video-section .eyebrow { color: var(--blau-hell); }
 .video-frame { max-width: none; }
+
+/* Keine einzelnen Wörter in der letzten Zeile */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.band h2 { max-width: 960px; }
+.band .wrap > div { flex: 1 1 640px; }
