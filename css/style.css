@@ -1117,3 +1117,8 @@ h2 {
 .facts-strip .ico { display: block; margin-bottom: 20px; }
 .step-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
 .step-top .step-num { margin-bottom: 0; }
+
+.section-head.wide { max-width: none; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 44px; }
+.card-top .card-num { margin-bottom: 0; }
+.facts-strip strong { font-size: 1.5rem; }
