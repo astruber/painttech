@@ -1122,3 +1122,13 @@ h2 {
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 44px; }
 .card-top .card-num { margin-bottom: 0; }
 .facts-strip strong { font-size: 1.5rem; }
+
+/* PaintGo-Logo (Negativ-Version, nur auf dunklem Grund) */
+.paintgo-logo { display: block; height: auto; width: 190px; }
+.hero-logo { width: 150px; margin-top: 32px; opacity: .92; }
+.video-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 56px; }
+.video-head .section-head { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .video-head { flex-direction: column; align-items: flex-start; gap: 28px; margin-bottom: 40px; }
+  .paintgo-logo { width: 150px; }
+}
