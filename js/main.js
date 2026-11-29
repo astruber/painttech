@@ -34,3 +34,17 @@ document.querySelectorAll('#menu a').forEach(a =>
     burger.setAttribute('aria-expanded', 'false');
   })
 );
+
+// Video: YouTube erst nach Klick laden (youtube-nocookie)
+const videoFrame = document.getElementById('video-frame');
+if (videoFrame) {
+  videoFrame.querySelector('.video-play').addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + videoFrame.dataset.video + '?autoplay=1&rel=0';
+    iframe.title = 'PaintGo Erklärvideo';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    videoFrame.replaceChildren(iframe);
+  });
+}
