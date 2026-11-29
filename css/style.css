@@ -249,7 +249,8 @@ a { color: inherit; text-decoration: none; }
    slash-before = gespiegelter Strich "/" vor der Headline, bündig mit dem übrigen Text
    slash-after  = Original-Strich "\" aus dem Logo nach der Headline, folgt der Zeilenkante */
 .hero h1::before,
-.hero h1 .slash::after {
+.hero h1 .slash::after,
+.page-hero h1 .slash::after {
   --h: 1.74em;              /* Höhe: Oberkante Zeile 1 bis Grundlinie Zeile 2 */
   --t: 0.26em;              /* Strichstärke (waagrecht gemessen) */
   --run: calc(var(--h) / 1.2167);   /* Winkel 50,6° wie im Logo: tan(50,6°) = 1,2167 */
@@ -271,7 +272,8 @@ a { color: inherit; text-decoration: none; }
 /* Variante B: "\" nach der Headline.
    .slash ist ein unsichtbarer Anker direkt nach dem Punkt, er sitzt
    genau auf der Grundlinie – so endet der Strich unabhängig von der Schrift dort. */
-.hero h1 .slash { display: none; }
+.hero h1 .slash,
+.page-hero h1 .slash { display: none; }
 .slash-after h1 .slash {
   display: inline-block;
   position: relative;
@@ -668,6 +670,10 @@ h2 {
   margin-bottom: 22px;
 }
 
+.page-hero h1 { position: relative; }
+.page-hero h1 .l2 { position: relative; display: inline-block; }
+.page-hero h1 em { font-style: normal; color: var(--blau-hell); }
+
 .page-hero .lead {
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   color: rgba(255, 255, 255, 0.86);
@@ -876,7 +882,7 @@ h2 {
   .footer-top { grid-template-columns: 1fr; gap: 36px; padding: 56px 0 36px; }
   .hero { --h1: 2.15rem; }
   .slash-after h1 .slash { display: none; }   /* zu schmal für Variante B */
-  .hero h1 .l2 { display: inline; }
+  .hero h1 .l2, .page-hero h1 .l2 { display: inline; }
   .footer-bottom { flex-direction: column; }
   .scroll-hint { display: none; }
   .section, .legal, .band { padding: 72px 0; }
@@ -886,3 +892,228 @@ h2 {
   .legal .facts dd { margin-bottom: 10px; }
   .page-hero { padding-bottom: 56px; }
 }
+
+/* =========================================================
+   Roboter-Seite: Kennzahlen, Video, Stärken, Ablauf
+   ========================================================= */
+
+/* Auf einen Blick */
+.facts-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 72px;
+  border-top: 1px solid var(--hellgrau);
+  border-bottom: 1px solid var(--hellgrau);
+}
+.facts-strip li {
+  padding: 32px 28px;
+  border-left: 1px solid var(--hellgrau);
+}
+.facts-strip li:first-child { border-left: 0; padding-left: 0; }
+.facts-strip strong {
+  display: block;
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--anthrazit-dunkel);
+  margin-bottom: 6px;
+}
+.facts-strip span { color: var(--anthrazit); font-size: 0.98rem; }
+
+/* Video (Klick-zum-Laden) */
+.video-section { background: var(--nachtblau); color: #fff; }
+.video-section .eyebrow { color: var(--blau-hell); }
+.video-section h2 { color: #fff; }
+.video-section .section-head p { color: rgba(255, 255, 255, 0.78); }
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 1040px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--nachtblau-hell);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  font-family: inherit;
+}
+.video-play::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 28, 44, 0.35), rgba(5, 28, 44, 0.65));
+  transition: background .3s ease;
+}
+.video-play:hover::before { background: linear-gradient(180deg, rgba(5, 28, 44, 0.2), rgba(5, 28, 44, 0.5)); }
+.play-icon {
+  position: relative;
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .25s ease;
+}
+.play-icon::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  margin: -14px 0 0 -9px;
+  border-style: solid;
+  border-width: 14px 0 14px 24px;
+  border-color: transparent transparent transparent var(--nachtblau);
+}
+.video-play:hover .play-icon { transform: scale(1.07); }
+.video-play:focus-visible { outline: 3px solid var(--blau-hell); outline-offset: -3px; }
+.video-note {
+  position: absolute;
+  left: 20px; right: 20px; bottom: 16px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: left;
+}
+
+/* Fünf Stärken: Bild und Text im Wechsel */
+.feature {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 72px;
+  align-items: center;
+  padding: 56px 0;
+  border-top: 1px solid var(--hellgrau);
+}
+.feature:last-child { padding-bottom: 0; }
+.feature.reverse .feature-media { order: 2; }
+
+.feature-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--nebelgrau);
+}
+.feature-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.feature-num {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: var(--blau);
+  margin-bottom: 20px;
+}
+.feature h3 {
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--anthrazit-dunkel);
+  margin-bottom: 6px;
+}
+.feature-sub {
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--schiefer);
+  margin-bottom: 20px;
+}
+.feature-text p { font-size: 1.08rem; color: var(--anthrazit); }
+.feature-text p + p { margin-top: 12px; }
+
+/* Ablauf-Grafik statt Bild (Intelligent) */
+.feature-flow {
+  background: var(--nachtblau);
+  display: flex;
+  align-items: center;
+  padding: 40px 44px;
+}
+.feature-flow ol { list-style: none; width: 100%; counter-reset: f; }
+.feature-flow li {
+  position: relative;
+  counter-increment: f;
+  padding: 0 0 26px 54px;
+}
+.feature-flow li:last-child { padding-bottom: 0; }
+.feature-flow li::before {
+  content: counter(f);
+  position: absolute;
+  left: 0; top: 0;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--blau-hell);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--blau-hell);
+}
+.feature-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 16.5px; top: 40px; bottom: 6px;
+  width: 1px;
+  background: var(--nachtblau-hell);
+  background: rgba(255, 255, 255, 0.18);
+}
+.feature-flow span { display: block; font-weight: 600; font-size: 1.25rem; color: #fff; line-height: 1.3; }
+.feature-flow em { display: block; font-style: normal; color: var(--silbergrau); font-size: 0.98rem; }
+
+/* Vier Schritte */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.steps li {
+  padding: 28px 26px;
+  background: #fff;
+  border: 1px solid var(--hellgrau);
+  border-radius: 4px;
+}
+.step-num {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: var(--blau);
+  margin-bottom: 28px;
+}
+.steps h3 { font-weight: 600; font-size: 1.3rem; color: var(--anthrazit-dunkel); margin-bottom: 8px; }
+.steps p { color: var(--anthrazit); }
+
+@media (max-width: 1080px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .facts-strip { grid-template-columns: repeat(2, 1fr); }
+  .facts-strip li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .facts-strip li:nth-child(n+3) { border-top: 1px solid var(--hellgrau); }
+}
+@media (max-width: 960px) {
+  .feature { grid-template-columns: 1fr; gap: 32px; padding: 44px 0; }
+  .feature.reverse .feature-media { order: 0; }
+}
+@media (max-width: 560px) {
+  .steps { grid-template-columns: 1fr; }
+  .facts-strip { grid-template-columns: 1fr; margin-top: 48px; }
+  .facts-strip li, .facts-strip li:nth-child(3) { border-left: 0; padding: 20px 0; }
+  .facts-strip li + li { border-top: 1px solid var(--hellgrau); }
+  .feature-flow { padding: 28px 24px; }
+  .play-icon { width: 68px; height: 68px; }
+}
+
+/* Line-Icons */
+.ico { width: 36px; height: 36px; color: var(--blau); flex: none; }
+.facts-strip .ico { display: block; margin-bottom: 20px; }
+.step-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
+.step-top .step-num { margin-bottom: 0; }
