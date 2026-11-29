@@ -22,6 +22,16 @@
 
 const NEWS = [
   {
+    datum: "2026-11-27",
+    typ: "artikel",
+    kategorie: "Partnerschaft",
+    titel: "Neuer exklusiver Partner für Österreich.",
+    text: "STRUBER PaintTech ist ab 2027 exklusiver Vertriebspartner der BLUTECH AG für Österreich.",
+    bild: "img/news/2027-01-blutech.webp",
+    bildAlt: "BLUTECH Total Shop Solutions",
+    link: "news/2027-01-blutech.html"
+  },
+  {
     datum: "2026-11-29",
     typ: "artikel",
     kategorie: "Messe",
