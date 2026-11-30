@@ -919,14 +919,24 @@ h2 {
   border-left: 1px solid var(--hellgrau);
 }
 .facts-strip li:first-child { border-left: 0; padding-left: 0; }
-.facts-strip strong {
+.facts-strip small {
   display: block;
   font-weight: 600;
-  font-size: 1.7rem;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blau);
+  margin-bottom: 10px;
+}
+.facts-strip strong {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--anthrazit-dunkel);
-  margin-bottom: 6px;
+  margin-bottom: 12px;
+  hyphens: manual;
 }
 .facts-strip span { color: var(--anthrazit); font-size: 0.98rem; }
 
@@ -1118,6 +1128,31 @@ h2 {
   .facts-strip li + li { border-top: 1px solid var(--hellgrau); }
   .feature-flow { padding: 28px 24px; }
   .play-icon { width: 68px; height: 68px; }
+}
+
+/* Freigestellter Roboter (roboter.html) */
+.robot-showcase { padding: 72px 0; overflow: hidden; }
+.showcase {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.showcase-img { aspect-ratio: 4 / 3.2; }
+.showcase-img img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: scale(1.18);
+  filter: drop-shadow(0 28px 32px rgba(5, 28, 44, 0.14));
+}
+.showcase-text .eyebrow { color: var(--blau); }
+.showcase-text h2 { margin-bottom: 20px; }
+.showcase-text p + p { margin-top: 14px; }
+.showcase-text .buttons { margin-top: 32px; }
+@media (max-width: 960px) {
+  .showcase { grid-template-columns: 1fr; gap: 24px; }
+  .showcase-img { max-width: 520px; margin: 0 auto; }
 }
 
 /* Line-Icons */
