@@ -116,6 +116,17 @@ a { color: inherit; text-decoration: none; }
 
 .nav ul a:hover::after { transform: scaleX(1); }
 
+.nav ul a { white-space: nowrap; }
+
+/* Trennstrich zwischen Leistungen und News/Kontakt */
+.nav ul li.nav-sep {
+  width: 1px;
+  height: 18px;
+  align-self: center;
+  background: currentColor;
+  opacity: .35;
+}
+
 .nav ul a.active { color: var(--blau-hell); }
 .nav.scrolled ul a.active { color: var(--blau); }
 
@@ -509,6 +520,7 @@ h2 {
   gap: 24px;
 }
 .cards.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.cards.cards-2 { grid-template-columns: repeat(2, 1fr); }
 
 .card {
   position: relative;
@@ -685,7 +697,8 @@ h2 {
 .page-hero .lead {
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   color: rgba(255, 255, 255, 0.86);
-  max-width: 620px;
+  max-width: 780px;          /* breiter, damit der Text auf Desktop in zwei Zeilen steht */
+  text-wrap: balance;        /* gleichmäßige Zeilenlängen */
 }
 
 /* Sprunglinks im Kopf der Kontaktseite */
@@ -827,7 +840,7 @@ h2 {
 
 @media (max-width: 960px) {
   .footer-top { grid-template-columns: 1fr 1fr; }
-  .cards.cards-3 { grid-template-columns: 1fr; }
+  .cards.cards-3, .cards.cards-2 { grid-template-columns: 1fr; }
   .split, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -861,6 +874,7 @@ h2 {
     border-bottom: 1px solid var(--hellgrau);
   }
   .nav ul li:last-child a { border-bottom: 0; }
+  .nav ul li.nav-sep { display: none; }
   .nav ul a::after { display: none; }
   .nav ul a.active { color: var(--blau); }
 
@@ -1455,3 +1469,95 @@ p, li, dd, address {
 .article .person-link:hover { color: var(--blau); }
 
 .article-quote p { font-style: italic; font-weight: 400; }
+
+
+/* ---------- Karosserie- & Richttechnik ---------- */
+/* Partner-/Markenlogos im Header: gleiche Höhe, damit Texte beim Seitenwechsel nicht springen */
+.page-hero .hero-logo,
+.page-hero .partner-logo { display: block; height: 22px; width: auto; margin-top: 32px; opacity: .92; }
+
+/* Bild mit hellem Verlaufshintergrund: verschmilzt mit dem Grund */
+.showcase-section { overflow: hidden; }
+.showcase-soft img { transform: none; filter: none; mix-blend-mode: multiply; object-fit: contain; }
+.showcase-soft { aspect-ratio: 4 / 3.4; }
+
+.feature-photo { aspect-ratio: 6 / 5; background: #fff; }
+.feature-photo img { object-fit: contain; mix-blend-mode: multiply; }
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.topic {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 28px;
+  background: #fff;
+  border: 1px solid var(--hellgrau);
+  border-radius: 4px;
+}
+.topic h3 { font-weight: 600; font-size: 1.3rem; line-height: 1.25; color: var(--anthrazit-dunkel); margin-bottom: 10px; }
+.topic p { color: var(--anthrazit); flex: 1; }
+.topic-cta { background: var(--nachtblau); border-color: var(--nachtblau); transition: background .25s ease, transform .25s ease; }
+.topic-cta:hover { background: var(--nachtblau-hell); transform: translateY(-3px); }
+.topic-cta h3 { color: #fff; }
+.topic-cta p { color: var(--silbergrau); }
+.topic-cta .card-num, .topic-cta .ico { color: var(--blau-hell); }
+.topic-cta .card-link { color: #fff; }
+@media (max-width: 1080px) { .topics { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .topics { grid-template-columns: 1fr; } }
+
+/* Hero mit hellem 3D-Video: Overlay über die ganze Fläche kräftiger, damit der weiße Videogrund dunkel wirkt und die Schrift lesbar bleibt */
+.page-hero.has-video { background: var(--nachtblau); }
+.page-hero.has-video .hero-video { object-position: 70% center; filter: saturate(.9); }
+.page-hero.has-video::before {
+  background:
+    linear-gradient(90deg,
+      rgba(5, 28, 44, 0.95) 0%,
+      rgba(5, 28, 44, 0.88) 40%,
+      rgba(5, 28, 44, 0.74) 75%,
+      rgba(5, 28, 44, 0.66) 100%),
+    linear-gradient(180deg,
+      rgba(5, 28, 44, 0.50) 0%,
+      rgba(5, 28, 44, 0) 30%);
+}
+
+/* ---------- Logo-Band (Startseite) ---------- */
+.partners { padding: 56px 0 64px; border-top: 1px solid var(--hellgrau); background: #fff; }
+.partners-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--schiefer);
+  margin-bottom: 32px;
+}
+.partners-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px 72px;
+}
+.partners-list a { display: flex; align-items: center; transition: opacity .25s ease; }
+/* alle Logos als einfarbige Silhouette in Grau; Hover: dunkler */
+.partners-list img {
+  display: block;
+  width: auto;
+  filter: brightness(0) opacity(.38);
+  transition: filter .25s ease;
+}
+.partners-list a:hover img { filter: brightness(0) opacity(.8); }
+.partner-wordmark {
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  color: rgba(0, 0, 0, .38);
+  transition: color .25s ease;
+}
+.partner-wordmark:hover { color: rgba(0, 0, 0, .8); }
+@media (max-width: 560px) { .partners-list { gap: 24px 44px; } }
