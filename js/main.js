@@ -66,7 +66,7 @@ if (newsList && items.length) {
       imgBox.appendChild(img);
 
       const body = el('div', 'news-body');
-      body.appendChild(el('span', 'news-meta', fmt(n.datum) + (n.kategorie ? ' · ' + n.kategorie : '')));
+      body.appendChild(el('span', 'news-meta', fmt(n.datum)));
       body.appendChild(el('h3', '', n.titel));
       body.appendChild(el('p', '', n.text));
 
