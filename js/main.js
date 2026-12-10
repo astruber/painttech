@@ -120,3 +120,24 @@ if (videoFrame) {
     videoFrame.replaceChildren(iframe);
   });
 }
+
+// Verstecktes Corporate-Design-Manual: 3x schnell auf das © im Footer klicken, dann PIN eingeben.
+// (Nur Sichtschutz. PIN ändern mit cd/pin_setzen.py)
+(function () {
+  const H = "1k2l5nvyaq5";
+  const base = document.currentScript ? new URL('../cd/', document.currentScript.src).href : 'cd/';
+  const h = s => { let a = 3735928559, b = 1103547991; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+  const el = document.querySelector('.footer-bottom span');
+  if (!el) return;
+  let n = 0, timer;
+  el.addEventListener('click', () => {
+    n++; clearTimeout(timer); timer = setTimeout(() => n = 0, 900);
+    if (n < 3) return;
+    n = 0;
+    const p = prompt('PIN:');
+    if (p !== null && h(p) === H) {
+      try { sessionStorage.setItem('spt-cd', H); } catch (e) {}
+      location.href = base;
+    }
+  });
+})();
