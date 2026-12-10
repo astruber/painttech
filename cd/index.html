@@ -1,1 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<style id="gate-hide">html{visibility:hidden}</style>
+<script>
+/*PIN-Sperre: nur Sichtschutz, kein echter Schutz. PIN ändern mit pin_setzen.py*/
+(function(){var H="1k2l5nvyaq5";function h(s){var a=3735928559,b=1103547991;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+var ok=false;try{ok=sessionStorage.getItem("spt-cd")===H}catch(e){}
+if(!ok){var t=0;while(t<3){var p=prompt("PIN:");if(p===null)break;if(h(p)===H){ok=true;try{sessionStorage.setItem("spt-cd",H)}catch(e){}break}t++}}
+if(ok){document.getElementById("gate-hide").remove()}else{location.replace("../index.html")}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRUBER PaintTech – Corporate Design Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --anthrazit:#51626F; --blau:#0085CA; --nachtblau:#051C2C;
+  --schiefer:#768692; --hellgrau:#E0E6E6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:'Exo 2',Arial,sans-serif;color:var(--anthrazit);line-height:1.6;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blau);text-decoration:none}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--nachtblau);color:#fff;padding:28px 24px;overflow:auto;z-index:10}
+.side img{height:34px;display:block;margin-bottom:6px}
+.side small{display:block;color:var(--schiefer);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;margin-bottom:28px}
+.side a{display:block;color:var(--schiefer);padding:7px 0;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.side a:hover{color:#fff}
+main{margin-left:260px}
+section{padding:84px 64px;border-bottom:1px solid var(--hellgrau);max-width:1100px}
+section.dark{background:var(--nachtblau);color:#fff;max-width:none;border:0}
+section.dark .in{max-width:1100px}
+.eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blau);font-weight:600;margin-bottom:10px}
+.dark .eyebrow{color:var(--blau)}
+h1{font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;letter-spacing:-.02em;font-weight:700;margin-bottom:20px}
+h1 em,h2 em{font-style:normal;color:var(--blau)}
+h1,h2,h3{color:var(--nachtblau)}
+.hero h3,.band h3,section.dark h1,section.dark h2,section.dark h3{color:#fff}
+.dark h1 em{color:var(--blau)}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.015em;font-weight:600;line-height:1.15;margin-bottom:18px}
+h3{font-size:1.15rem;font-weight:600;margin:32px 0 10px}
+p{max-width:720px;margin-bottom:12px}
+.lead{font-size:1.15rem;color:var(--anthrazit)}
+.dark .lead{color:var(--schiefer)}
+ul.rules{margin:10px 0 10px 20px;max-width:720px}ul.rules li{margin-bottom:6px}
+.grid{display:grid;gap:20px;margin-top:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.side{display:none}main{margin:0}section{padding:56px 24px}.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+.box{border-radius:4px;padding:36px;display:flex;align-items:center;justify-content:center;min-height:150px;border:1px solid var(--hellgrau)}
+.box img{max-width:100%;width:auto;height:60px;object-fit:contain}
+.cap{font-size:.82rem;color:var(--schiefer);margin-top:6px}
+.sw{border-radius:4px;overflow:hidden;border:1px solid var(--hellgrau);cursor:pointer;background:#fff}
+.sw .c{height:90px}.sw .t{padding:10px 12px;font-size:.84rem}.sw b{display:block;font-size:.95rem}
+.sw code{color:inherit}
+.sw .use{display:block;color:var(--anthrazit);margin:2px 0 8px}
+.vals{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.8rem;margin:0}.vals dt{color:var(--anthrazit);opacity:.75}.vals dd{margin:0;font-weight:500}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em}
+.btn{display:inline-block;padding:13px 26px;border-radius:4px;font-weight:600;font-family:inherit;font-size:1rem;border:2px solid transparent;cursor:pointer}
+.btn-p{background:var(--blau);color:#fff}.btn-p:hover{background:var(--blau)}
+.btn-o{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-od{border-color:var(--anthrazit);color:var(--anthrazit)}
+.card{border:1px solid var(--hellgrau);border-radius:4px;padding:26px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blau);transform:scaleX(0);transform-origin:left;transition:.25s}
+.card:hover::before{transform:scaleX(1)}
+.card .n{color:var(--blau);letter-spacing:.16em;font-size:.85rem;font-weight:600}
+.card h4{font-size:1.35rem;margin:6px 0}
+.hero{position:relative;border-radius:4px;overflow:hidden;color:#fff;min-height:320px;padding:48px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(100deg,rgba(5, 28, 44,.95) 30%,rgba(5, 28, 44,.35)),url('bilder/paintgo_roboter_03.webp') center/cover}
+.hero h3{font-size:2.4rem;line-height:1.1;margin:8px 0 14px;font-weight:700;letter-spacing:-.02em}
+.hero h3 em{font-style:normal;color:var(--blau)}
+.band{border-radius:4px;padding:40px;color:#fff;background:linear-gradient(var(--nachtblau),var(--nachtblau)),repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px);background-color:var(--nachtblau);background-image:repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.05) 39px 40px)}
+.band h3{font-size:1.8rem;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;max-width:820px;margin-top:14px;font-size:.92rem}
+th{background:var(--nachtblau);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+td{padding:10px 14px;border-bottom:1px solid var(--hellgrau)}tr:nth-child(even) td{background:var(--hellgrau)}
+.do,.dont{border-radius:4px;padding:16px 18px;font-size:.92rem}
+.do{background:var(--hellgrau);border-left:4px solid var(--anthrazit)}
+.dont{background:var(--hellgrau);border-left:4px solid var(--schiefer)}
+.imgs img{width:100%;height:150px;object-fit:cover;border-radius:4px}
+.slash-demo{background:var(--nachtblau);border-radius:4px;padding:48px 56px;margin:10px 0;overflow:hidden}
+.slash-demo h1{font-size:clamp(2rem,3.6vw,3.2rem);color:#fff;line-height:1.1;margin:0;position:relative;display:inline-block}
+.slash-demo h1 em{color:var(--blau)}
+.slash-demo .slash{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline}
+.slash-demo .slash::after{--h:1.74em;--t:.26em;--run:calc(var(--h)/1.2167);--gap:1.1em;content:'';position:absolute;height:var(--h);width:calc(var(--run) + var(--t));background:var(--blau);bottom:0;left:calc(var(--gap) - var(--run));clip-path:polygon(0 0,var(--t) 0,100% 100%,calc(100% - var(--t)) 100%)}
+</style>
+</head>
+<body>
 
+<nav class="side">
+  <img src="Logo/Logo komplett/spt-negativ.svg" alt="STRUBER PaintTech">
+  <small>Corporate Design</small>
+  <a href="#start">Überblick</a>
+  <a href="#marke">1 Marke &amp; Ton</a>
+  <a href="#logo">2 Logo</a>
+  <a href="#farben">3 Farben</a>
+  <a href="#schrift">4 Schrift</a>
+  <a href="#bausteine">5 Gestaltungsbausteine</a>
+  <a href="#bilder">6 Bildsprache</a>
+  <a href="#dokumente">7 Dokumente</a>
+  <a href="#offen">8 Offene Punkte</a>
+</nav>
+
+<main>
+
+<section class="dark" id="start" style="padding:0">
+  <div class="in" style="padding:110px 64px 90px">
+    <div class="eyebrow">Corporate Design Manual · Stand 01.12.2026</div>
+    <h1>Technik, die <em>weiterdenkt.</em></h1>
+    <p class="lead">Dieses Manual zeigt, wie STRUBER PaintTech aussieht und klingt: Logo, Farben, Schrift, Bausteine und Regeln. Zum Durchscrollen und Prüfen.</p>
+    <p class="cap" style="color:var(--schiefer)">Quelle: Web/css/style.css und Web/PROJEKT_INFO.md · Skill: painttech-cd</p>
+  </div>
+</section>
+
+<section id="marke">
+  <div class="eyebrow">01</div>
+  <h2>Marke &amp; <em>Ton</em></h2>
+  <p class="lead">STRUBER PaintTech steht für Painting Technology &amp; Automation: präzise, technisch, ruhig, professionell.</p>
+  <h3>Leistungsbereiche</h3>
+  <div class="grid g3">
+    <div class="card"><div class="n">01</div><h4>Lackierroboter</h4><p>PaintGo: Beratung, Demonstration und Integration intelligenter Lackierroboter.</p></div>
+    <div class="card"><div class="n">02</div><h4>Karosserie- &amp; Richttechnik</h4><p>Lösungen von Car-O-Liner.</p></div>
+    <div class="card"><div class="n">03</div><h4>Lackiertechnik</h4><p>Anwendungstechnik, Spritztechnik, Prozesslösungen.</p></div>
+  </div>
+  <p class="cap">Nitrotherm und Lackieranlagen sind bis zur Portfolio-Entscheidung bewusst nicht im Auftritt.</p>
+  <h3>Kernbotschaften</h3>
+  <ul class="rules">
+    <li>„Technik, die weiterdenkt.“ (Marke)</li>
+    <li>„Mehr Technik. Weniger Komplexität.“ (Leistungen)</li>
+    <li>„Automatisierung beginnt mit dem richtigen Prozess.“ (Roboter)</li>
+    <li>„Von der Demo bis zum laufenden Betrieb.“ (Kontakt)</li>
+  </ul>
+  <h3>Sprache</h3>
+  <ul class="rules">
+    <li>Deutsch, Kunden sachlich, intern per Du. Kurze, konkrete, belegbare Sätze, keine Superlative ohne Beleg.</li>
+    <li>Auf der Webseite spricht die Firma, nicht Sebastian Struber persönlich (Ausnahme: Impressum).</li>
+    <li>E-Mail nach außen immer nur office@painttech.at.</li>
+  </ul>
+</section>
+
+<section id="logo">
+  <div class="eyebrow">02</div>
+  <h2>Das <em>Logo</em></h2>
+  <p class="lead">Es gibt zwei Varianten: Positiv für hellen Grund, Negativ für dunklen Grund und Bilder. „Tech“ und der Schrägstrich sind blau.</p>
+  <div class="grid g2">
+    <div><div class="box"><img src="Logo/Logo komplett/spt-positiv.svg" alt="Logo positiv"></div><p class="cap">Positiv: Nachtblau, „Tech“ und Strich in Blau</p></div>
+    <div><div class="box" style="background:var(--nachtblau);border-color:var(--nachtblau)"><img src="Logo/Logo komplett/spt-negativ.svg" alt="Logo negativ"></div><p class="cap">Negativ: Weiß, „Tech“ und Strich in Blau</p></div>
+  </div>
+  <h3>Regeln</h3>
+  <div class="grid g2">
+    <div class="do"><b>So:</b> immer die Originaldateien aus <code>Logo/</code> verwenden, mit genügend Freiraum, Positiv auf hellem und Negativ auf dunklem Grund.</div>
+    <div class="dont"><b>Nie:</b> verzerren, umfärben, nachzeichnen oder auf unruhigem Grund platzieren.</div>
+  </div>
+  <h3>Schrägstrich als Element</h3>
+  <p>Der Schrägstrich aus dem Logo ist das Erkennungszeichen und wird als Gestaltungselement eingesetzt, zum Beispiel nach einer großen Headline. Es ist immer das Original-Element aus dem Logo, nicht gespiegelt und nicht nachgebaut.</p>
+  <div class="slash-demo"><h1>Lackiertechnik,<br>die <em>präzise</em> arbeitet.<span class="slash"></span></h1></div>
+  <h3>Logo-Elemente</h3>
+  <p>Für Layouts, Favicon und Gestaltung stehen die Einzelteile des Logos als eigene Dateien bereit (Ordner <code>Logo/Logo-Elemente/</code>).</p>
+  <div class="grid g3">
+    <div><div class="box"><img src="Logo/Logo-Elemente/wortmarke-struber-positiv.svg" alt="Wortmarke" style="height:34px"></div><p class="cap">Wortmarke STRUBER</p></div>
+    <div><div class="box"><img src="Logo/Logo-Elemente/schriftzug-painttech-positiv.svg" alt="Schriftzug" style="height:34px"></div><p class="cap">Schriftzug PaintTech</p></div>
+    <div><div class="box"><img src="Logo/Logo-Elemente/schraegstrich-positiv.svg" alt="Schrägstrich" style="height:60px"></div><p class="cap">Schrägstrich (im R der Wortmarke)</p></div>
+  </div>
+  <p class="cap">Jeweils auch als Negativ-Variante vorhanden.</p>
+  <h3>Partnerlogos</h3>
+  <div class="grid g3">
+    <div class="box" style="background:var(--nachtblau);border-color:var(--nachtblau)"><img src="Logo/Partner/paintgo-logo-2024.png" alt="PaintGo"></div>
+    <div class="box"><img src="Logo/Partner/Car-O-Liner-blue-web.svg" alt="Car-O-Liner"></div>
+    <div class="box" style="background:var(--nachtblau);border-color:var(--nachtblau)"><img src="Logo/Partner/blutech-weiss.svg" alt="BLUTECH"></div>
+  </div>
+  <p class="cap">Partnerlogos erscheinen in ihren Originalfarben. PaintGo und BLUTECH sind weiß und stehen nur auf dunklem Grund (Nachtblau). BLUTECH liegt auch in Anthrazit vor. Nutzungsrechte noch klären.</p>
+</section>
+
+<section id="farben">
+  <div class="eyebrow">03</div>
+  <h2>Die <em>Farben</em></h2>
+  <p class="lead">Drei Hauptfarben tragen die Marke. Alles andere sind Nebenfarben für einzelne Medien. Klick auf eine Farbe kopiert den HEX-Wert. Bildschirm: RGB/HEX wie auf der Webseite. Druck: Pantone oder CMYK.</p>
+  <h3>Hauptfarben</h3>
+  <div class="grid g3">
+    <div class="sw" data-hex="#51626F"><div class="c" style="background:#51626F;height:150px"></div><div class="t"><b>Anthrazit</b><span class="use">Fließtext, Sekundärtext, Labels</span>
+      <dl class="vals"><dt>Pantone</dt><dd>7545 C</dd><dt>CMYK (Druck)</dt><dd>55 / 30 / 15 / 45</dd><dt>RGB</dt><dd>81 / 98 / 111</dd><dt>HEX</dt><dd><code>#51626F</code></dd></dl></div></div>
+    <div class="sw" data-hex="#0085CA"><div class="c" style="background:#0085CA;height:150px"></div><div class="t"><b>Blau</b><span class="use">Akzent, Schrägstrich, Button, Links</span>
+      <dl class="vals"><dt>Pantone</dt><dd>Process Blue C</dd><dt>CMYK (Druck)</dt><dd>100 / 30 / 0 / 0</dd><dt>RGB</dt><dd>0 / 133 / 202</dd><dt>HEX</dt><dd><code>#0085CA</code></dd></dl></div></div>
+    <div class="sw" data-hex="#051C2C"><div class="c" style="background:#051C2C;height:150px"></div><div class="t"><b>Nachtblau</b><span class="use">Logo, Überschriften, dunkle Flächen, Footer</span>
+      <dl class="vals"><dt>Pantone</dt><dd>5395 C</dd><dt>CMYK (Druck)</dt><dd>100 / 70 / 35 / 70</dd><dt>RGB</dt><dd>5 / 28 / 44</dd><dt>HEX</dt><dd><code>#051C2C</code></dd></dl></div></div>
+  </div>
+  <h3>Nebenfarben</h3>
+  <p>Neutrale Töne für einzelne Medien: ein helles Grau und Weiß. Logo und Überschriften stehen in Nachtblau. Fließtext, Sekundärtext, Bildunterschriften und Labels stehen in Anthrazit, auf Nachtblau in Weiß mit reduzierter Deckkraft.</p>
+  <div class="grid g2">
+    <div class="sw" data-hex="#E0E6E6"><div class="c" style="background:#E0E6E6;height:90px"></div><div class="t"><b>Hellgrau</b><span class="use">Linien, Rahmen, Flächen, Tabellenzeilen</span>
+      <dl class="vals"><dt>Pantone</dt><dd>7541 C</dd><dt>CMYK (Druck)</dt><dd>5 / 1 / 2 / 2</dd><dt>RGB</dt><dd>224 / 230 / 230</dd><dt>HEX</dt><dd><code>#E0E6E6</code></dd></dl></div></div>
+    <div class="sw" data-hex="#FFFFFF"><div class="c" style="background:#FFFFFF;height:90px;border-bottom:1px solid #E0E6E6"></div><div class="t"><b>Weiß</b><span class="use">Hintergrund, Text auf Dunkel</span>
+      <dl class="vals"><dt>Pantone</dt><dd>Papierweiß</dd><dt>CMYK (Druck)</dt><dd>0 / 0 / 0 / 0</dd><dt>RGB</dt><dd>255 / 255 / 255</dd><dt>HEX</dt><dd><code>#FFFFFF</code></dd></dl></div></div>
+  </div>
+  <h3>Regeln</h3>
+  <ul class="rules">
+    <li>Von jeder Farbe gibt es genau einen Ton, keine Abstufungen.</li>
+    <li>Kein reines Schwarz.</li>
+    <li>Rollenverteilung: Nachtblau für Logo, Überschriften und dunkle Flächen. Anthrazit für Fließtext, Sekundärtext und Labels. Blau als Akzent.</li>
+    <li>Helle Flächen auf der Webseite: Hellgrau mit 50 % Deckkraft (<code>#F0F3F3</code>), keine eigene Farbe. Text auf Nachtblau in Weiß mit 70 % Deckkraft.</li>
+    <li>Schiefer (<code>#768692</code>) gehört nicht zur Palette, ist aber nicht verboten: als Funktionston für Diagramme und Hilfselemente erlaubt. Nicht für Fließtext oder kleine Texte auf Weiß (Kontrast unter 4,5:1).</li>
+    <li>Blau sparsam als Akzent einsetzen, pro Ansicht nur ein blauer Button.</li>
+  </ul>
+</section>
+
+<section id="schrift">
+  <div class="eyebrow">04</div>
+  <h2>Die <em>Schrift</em></h2>
+  <p class="lead">Hausschrift ist Exo 2, Ersatz Arial. Immer Sans-Serif.</p>
+  <div class="grid g2">
+    <div class="card"><div class="n">HAUSSCHRIFT</div><h4>Exo 2</h4><p>Für alle Texte, Überschriften und Dokumente. Ersatz: Arial.</p></div>
+    <div class="card"><div class="n">LOGO-SCHRIFT</div><h4>Fordek</h4><p>Ausgangsschrift des Logos, an einzelnen Buchstaben leicht abgewandelt. Nicht für Fließtext. Die Logo-Buchstaben werden nie neu gesetzt, sondern immer als Logo-Datei verwendet.</p></div>
+  </div>
+  <div style="font-size:4rem;font-weight:700;letter-spacing:-.02em;line-height:1">Aa Gg 123</div>
+  <div class="grid g2" style="margin-top:24px">
+    <div><div style="font-weight:300;font-size:1.4rem">Light 300</div><div style="font-weight:400;font-size:1.4rem">Regular 400</div><div style="font-weight:500;font-size:1.4rem">Medium 500</div></div>
+    <div><div style="font-weight:600;font-size:1.4rem">SemiBold 600</div><div style="font-weight:700;font-size:1.4rem">Bold 700</div></div>
+  </div>
+  <h3>Einsatz</h3>
+  <table>
+    <tr><th>Element</th><th>Stil</th></tr>
+    <tr><td>Überschriften</td><td>Bold oder SemiBold, ein Wort darin in Blau</td></tr>
+    <tr><td>Eyebrow (Zeile über der Headline)</td><td>Versalien, weit gesperrt, Blau</td></tr>
+    <tr><td>Überschriften</td><td>SemiBold oder Bold, Nachtblau</td></tr>
+    <tr><td>Fließtext</td><td>Regular, Anthrazit</td></tr>
+  </table>
+  <p class="cap">Dateien: Ordner <code>Schriften/</code> (Unterordner Exo2 und Fordek, die Schriftdateien müssen dort noch abgelegt werden). In Word, PowerPoint und Excel Exo 2, falls installiert, sonst Arial.</p>
+</section>
+
+<section id="bausteine">
+  <div class="eyebrow">05</div>
+  <h2>Gestaltungs<em>bausteine</em></h2>
+  <h3>Buttons</h3>
+  <p>Pro Ansicht nur ein gefüllter blauer Button, weitere als Outline.</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <span class="btn btn-p">Projekt anfragen</span>
+    <span class="btn btn-od">Leistungen</span>
+    <span class="btn btn-o" style="background:var(--nachtblau)">Outline auf dunkel</span>
+  </div>
+  <h3>Hero</h3>
+  <div class="hero">
+    <div class="eyebrow" style="color:var(--blau)">Painting Technology &amp; Automation</div>
+    <h3>Lackiertechnik,<br>die <em>präzise</em> arbeitet.</h3>
+    <p style="color:var(--schiefer)">Beratung und Begleitung von der Demo bis zum laufenden Betrieb.</p>
+    <div style="margin-top:10px"><span class="btn btn-p">Projekt anfragen</span> <span class="btn btn-o">Leistungen</span></div>
+  </div>
+  <p class="cap">Vollbild mit Bild oder Video, Text auf einem Nachtblau-Verlauf.</p>
+  <h3>Karten</h3>
+  <div class="grid g3">
+    <div class="card"><div class="n">01</div><h4>Roboter</h4><p>Blaue Linie oben beim Darüberfahren.</p></div>
+    <div class="card"><div class="n">02</div><h4>Karosserie</h4><p>Weißer Grund, feiner Rahmen.</p></div>
+    <div class="card"><div class="n">03</div><h4>Lackiertechnik</h4><p>Kompakt und gleichmäßig im Raster.</p></div>
+  </div>
+  <h3>Dunkles Band</h3>
+  <div class="band"><h3>Von der Demo bis zum laufenden Betrieb.</h3><span class="btn btn-p">Kontakt aufnehmen</span></div>
+  <p class="cap">Nachtblau mit feinem Raster, steht unten auf jeder Bereichsseite.</p>
+  <h3>Navigation &amp; Footer</h3>
+  <ul class="rules">
+    <li>Navigation: im Bild transparent mit Logo negativ, beim Scrollen weißer Balken mit Logo positiv.</li>
+    <li>Footer: Nachtblau mit Logo negativ.</li>
+  </ul>
+  <h3>Icons</h3>
+  <p>Schlichte Linien-Icons in Blau, gleiche Strichstärke und Rundung. Dateien im Ordner <code>Icons/</code>.</p>
+  <div class="grid g4" style="grid-template-columns:repeat(7,1fr);gap:10px"><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/lackierroboter.svg" alt="" style="height:40px"></div><p class="cap">Lackierroboter</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/karosserie.svg" alt="" style="height:40px"></div><p class="cap">Karosserie</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/lackiertechnik.svg" alt="" style="height:40px"></div><p class="cap">Lackiertechnik</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/erfahrung.svg" alt="" style="height:40px"></div><p class="cap">Erfahrung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/herkunft.svg" alt="" style="height:40px"></div><p class="cap">Herkunft</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/verbreitung.svg" alt="" style="height:40px"></div><p class="cap">Verbreitung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/academy.svg" alt="" style="height:40px"></div><p class="cap">Academy</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/richtbuehne.svg" alt="" style="height:40px"></div><p class="cap">Richtbühne</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/vermessung.svg" alt="" style="height:40px"></div><p class="cap">Vermessung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/schweissen.svg" alt="" style="height:40px"></div><p class="cap">Schweißen</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/hebebuehne.svg" alt="" style="height:40px"></div><p class="cap">Hebebühne</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/spannvorrichtung.svg" alt="" style="height:40px"></div><p class="cap">Spannvorrichtung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/katalog.svg" alt="" style="height:40px"></div><p class="cap">Katalog</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/beratung.svg" alt="" style="height:40px"></div><p class="cap">Beratung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/auswahl.svg" alt="" style="height:40px"></div><p class="cap">Auswahl</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/einfuehrung.svg" alt="" style="height:40px"></div><p class="cap">Einführung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/installation.svg" alt="" style="height:40px"></div><p class="cap">Installation</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/erfassung.svg" alt="" style="height:40px"></div><p class="cap">Erfassung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/bahnplanung.svg" alt="" style="height:40px"></div><p class="cap">Bahnplanung</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/pistolenwechsel.svg" alt="" style="height:40px"></div><p class="cap">Pistolenwechsel</p></div><div style="text-align:center"><div class="box" style="min-height:90px;padding:18px"><img src="Icons/Linien-Icons/demonstration.svg" alt="" style="height:40px"></div><p class="cap">Demonstration</p></div></div>
+  <div style="display:flex;gap:14px;margin-top:20px"><div class="box" style="min-height:70px;padding:16px"><img src="Icons/Social/instagram-anthrazit.svg" style="height:28px" alt=""></div><div class="box" style="min-height:70px;padding:16px"><img src="Icons/Social/linkedin-anthrazit.svg" style="height:28px" alt=""></div><div class="box" style="min-height:70px;padding:16px;background:var(--nachtblau)"><img src="Icons/Social/instagram-weiss.svg" style="height:28px" alt=""></div><div class="box" style="min-height:70px;padding:16px;background:var(--nachtblau)"><img src="Icons/Social/linkedin-weiss.svg" style="height:28px" alt=""></div></div>
+  <p class="cap">Social-Icons Instagram und LinkedIn in Anthrazit bzw. Weiß.</p>
+</section>
+
+<section id="bilder">
+  <div class="eyebrow">06</div>
+  <h2>Bild<em>sprache</em></h2>
+  <p class="lead">Technische, saubere Aufnahmen von Robotern, Anlagen und Prozessen. Ruhig, kühle Farbwelt, Text auf Bildern mit Nachtblau-Verlauf.</p>
+  <div class="grid g4 imgs">
+    <img src="bilder/paintgo_roboter_01.webp" alt="">
+    <img src="bilder/paintgo_roboter_02.webp" alt="">
+    <img src="bilder/paintgo_roboter_03.webp" alt="">
+    <img src="bilder/paintgo_roboter_04.webp" alt="">
+  </div>
+  <p class="cap">PaintGo-Roboterbilder. Bildnachweis ins Impressum aufnehmen.</p>
+</section>
+
+<section id="dokumente">
+  <div class="eyebrow">07</div>
+  <h2><em>Dokumente</em> &amp; Präsentationen</h2>
+  <table>
+    <tr><th>Medium</th><th>Regel</th></tr>
+    <tr><td>Hintergrund</td><td>Weiß oder Hellgrau. Titel- und Trennfolien in Nachtblau mit Logo negativ.</td></tr>
+    <tr><td>Überschriften</td><td>Nachtblau, ein Akzentwort oder eine Linie in Blau.</td></tr>
+    <tr><td>Tabellen</td><td>Kopf Nachtblau oder Anthrazit mit weißer Schrift, Zeilen im Wechsel Weiß/Hellgrau.</td></tr>
+    <tr><td>Diagramme</td><td>Anthrazit, Hellgrau, bei Bedarf Schiefer als Zwischenton, nur eine Serie in Blau.</td></tr>
+    <tr><td>Schrift</td><td>Exo 2, sonst Arial.</td></tr>
+    <tr><td>Logo</td><td>Oben links oder Titelfolie, Positiv/Negativ je nach Grund.</td></tr>
+  </table>
+</section>
+
+<section id="offen">
+  <div class="eyebrow">08</div>
+  <h2>Offene <em>Punkte</em></h2>
+  <ul class="rules">
+    <li>Favicon: „S mit blauem Schrägstrich“ erstellen.</li>
+    <li>Exo 2 lokal als WOFF2 einbinden.</li>
+    <li>Schreibweise der Marken klären: PaintGo, Nitrotherm / NitroTherm.</li>
+    <li>Logo-Nutzung Car-O-Liner und BLUTECH klären, BLUTECH-Logo besorgen.</li>
+    <li>Vorlagen für Word, PowerPoint und Briefpapier erstellen.</li>
+    <li>Impressum vervollständigen (Daten folgen Anfang Dezember 2026).</li>
+  </ul>
+</section>
+
+</main>
+
+
+
+<script>
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(s.dataset.hex);const b=s.querySelector('b'),o=b.textContent;b.textContent=s.dataset.hex+' kopiert';setTimeout(()=>b.textContent=o,1200)});
+</script>
+</body>
+</html>
