@@ -30,10 +30,15 @@ a{color:var(--blau);text-decoration:none}
 .side small{display:block;color:var(--schiefer);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;margin-bottom:28px}
 .side a{display:block;color:var(--schiefer);padding:7px 0;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.12)}
 .side a:hover{color:#fff}
-.back{display:inline-block!important;margin:0 0 26px;padding:9px 16px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:4px;color:#fff!important;font-size:.8rem!important;font-weight:500;letter-spacing:.04em}
+.back{display:inline-block!important;margin:28px 0 0;padding:9px 16px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:4px;color:#fff!important;font-size:.8rem!important;font-weight:500;letter-spacing:.04em}
 .back:hover{background:#fff;color:var(--nachtblau)!important}
 .back-m{display:none;position:fixed;top:12px;right:12px;z-index:20;padding:9px 14px;background:var(--nachtblau);color:#fff;border-radius:4px;font-size:.8rem;font-weight:500}
 @media(max-width:1000px){.back-m{display:block}}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.dl a{display:block;padding:18px 20px;border:1px solid var(--anthrazit);border-radius:4px;color:var(--nachtblau);text-decoration:none}
+.dl a:hover{background:var(--nachtblau);color:#fff}
+.dl b{display:block;font-size:1rem;margin-bottom:4px}.dl span{display:block;font-size:.82rem;color:var(--anthrazit)}.dl a:hover span{color:#fff}
+@media(max-width:1000px){.dl{grid-template-columns:1fr}}
 main{margin-left:260px}
 section{padding:84px 64px;border-bottom:1px solid var(--hellgrau);max-width:1100px}
 section.dark{background:var(--nachtblau);color:#fff;max-width:none;border:0}
@@ -95,7 +100,6 @@ td{padding:10px 14px;border-bottom:1px solid var(--hellgrau)}tr:nth-child(even) 
 
 <a class="back-m" href="../index.html">← Zur Webseite</a>
 <nav class="side">
-  <a class="back" href="../index.html">← Zur Webseite</a>
   <img src="Logo/spt-negativ.svg" alt="STRUBER PaintTech">
   <small>Corporate Design</small>
   <a href="#start">Überblick</a>
@@ -107,6 +111,7 @@ td{padding:10px 14px;border-bottom:1px solid var(--hellgrau)}tr:nth-child(even) 
   <a href="#bilder">6 Bildsprache</a>
   <a href="#dokumente">7 Dokumente</a>
   <a href="#offen">8 Offene Punkte</a>
+  <a class="back" href="../index.html">← Zur Webseite</a>
 </nav>
 
 <main>
@@ -170,6 +175,13 @@ td{padding:10px 14px;border-bottom:1px solid var(--hellgrau)}tr:nth-child(even) 
     <div><div class="box"><img src="Logo/schraegstrich-positiv.svg" alt="Schrägstrich" style="height:60px"></div><p class="cap">Schrägstrich (im R der Wortmarke)</p></div>
   </div>
   <p class="cap">Jeweils auch als Negativ-Variante vorhanden.</p>
+  <h3>Download</h3>
+  <p>Alle Logos als Paket, jeweils mit kurzer Anleitung.</p>
+  <div class="dl">
+    <a href="Logo/STRUBER-PaintTech_Logos_Bildschirm.zip" download><b>Bildschirm (RGB)</b><span>SVG und PNG (2000 px, transparent) für Web, Office, E-Mail und Social Media</span></a>
+    <a href="Logo/STRUBER-PaintTech_Logos_Druck.zip" download><b>Druck (CMYK / Pantone)</b><span>Vektor-PDFs für Druckereien, Folien und Beschriftung</span></a>
+    <a href="Logo/STRUBER-PaintTech_Logos_Komplett.zip" download><b>Komplettpaket</b><span>Bildschirm und Druck in einer Datei</span></a>
+  </div>
   <h3>Partnerlogos</h3>
   <div class="grid g3">
     <div class="box" style="background:var(--nachtblau);border-color:var(--nachtblau)"><img src="Logo/paintgo-logo-2024.png" alt="PaintGo"></div>
