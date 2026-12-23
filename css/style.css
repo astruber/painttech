@@ -847,7 +847,7 @@ h2 {
 }
 
 @media (max-width: 960px) {
-  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr 1.3fr; gap: 32px; }
   .cards.cards-3, .cards.cards-2 { grid-template-columns: 1fr; }
   .split, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer-brand { grid-column: 1 / -1; }
