@@ -670,6 +670,19 @@ h2 {
       rgba(5, 28, 44, 0) 30%);
 }
 
+/* Foto-Variante: Overlay nur links hinter dem Text, Motiv rechts bleibt hell (z. B. Weihnachts-News) */
+.page-hero.has-media.foto-hell::before {
+  background:
+    linear-gradient(90deg,
+      rgba(5, 28, 44, 0.92) 0%,
+      rgba(5, 28, 44, 0.80) 28%,
+      rgba(5, 28, 44, 0.25) 46%,
+      rgba(5, 28, 44, 0.08) 100%),
+    linear-gradient(180deg,
+      rgba(5, 28, 44, 0.45) 0%,
+      rgba(5, 28, 44, 0) 30%);
+}
+
 .page-hero .wrap {
   position: relative;
   z-index: 2;
