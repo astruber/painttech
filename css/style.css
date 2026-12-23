@@ -1581,10 +1581,10 @@ p, li, dd, address {
   white-space: nowrap;
 }
 .lang-switch .lang-cur { font-weight: 700; }
-.lang-switch .lang-sep { opacity: .35; margin: 0 2px; }
+.lang-switch .lang-sep { font-weight: 300; opacity: .35; margin: 0 2px; }
 .lang-switch .lang-soon {
-  position: relative;
-  opacity: .55;
+  font-weight: 300;
+  opacity: .6;
   cursor: default;
 }
 
