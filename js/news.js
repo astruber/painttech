@@ -22,6 +22,16 @@
 
 const NEWS = [
   {
+    datum: "2026-12-23",
+    typ: "artikel",
+    kategorie: "Gruß",
+    titel: "Frohe Weihnachten und ein gutes Jahr 2027.",
+    text: "STRUBER PaintTech wünscht frohe Weihnachten und freut sich mit Zuversicht auf das Jahr 2027.",
+    bild: "img/news/2026-12-weihnachten.webp",
+    bildAlt: "PaintGo-Lackierroboter mit Weihnachtsmütze und Tannenzweigen",
+    link: "news/2026-12-weihnachten.html"
+  },
+  {
     datum: "2026-11-27",
     typ: "artikel",
     kategorie: "Partnerschaft",
